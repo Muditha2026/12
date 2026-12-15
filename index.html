@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=-3CdxPF_rMRL88wzqeHmc9WwqIltYoOiDPh-yeu75AS8dUTpqLTQ9V_8Q87u_ZKujrex4KrjneV_nLQLuMMt5xatzsN4_TJWPvK7syJR_oSw1Utn6HiHP50erbvYBQGIYgrcRSF0UelsotNdPwYl4pGNJlwOlUwnQhEgYqWnYNq-QI0TZhZPCueYCTfGMlQWYZHJq_S4ifrw7HS1gJO0IWftgFJaiHML1ljaxzpD7VuMEOsuJixmudjTKr1o6hQpt4yLfyVKgJMmcPahExMBsZdwnOJ7f6_d-T5yid0g32SRDcMCm7HqRq7yABlTq1wvbS2HOLfLsUzNiMHMPXchFQ" charset="UTF-8"></script><style>
 :root {
   --navy:#174568; --blue:#3e789e; --sky:#eaf5fb; --cream:#fffdf7;
   --gold:#c99b45; --red:#b94c55; --green:#397a65; --ink:#234052;
@@ -316,6 +316,39 @@ button,a { max-width:100%; white-space:normal; }
   .details,.cards { grid-template-columns:1fr !important; }
 }
 
+
+/* Highlighted Next Event shifted to bottom & small copyright line */
+.section.next.next-event-bottom {
+  margin-top: 26px;
+  background: linear-gradient(135deg, rgba(110, 34, 16, 0.96), rgba(145, 78, 12, 0.95), rgba(28, 86, 118, 0.95)) !important;
+  border: 2px solid #ffd166 !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), 0 0 24px rgba(255, 209, 102, 0.28) !important;
+}
+.section.next.next-event-bottom .label {
+  color: #ffe082 !important;
+  background: rgba(255, 209, 102, 0.16);
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 224, 130, 0.45);
+}
+.section.next.next-event-bottom h2 {
+  color: #ffd166 !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+.section.next.next-event-bottom .card {
+  background: linear-gradient(145deg, rgba(44, 18, 56, 0.90), rgba(120, 48, 32, 0.88), rgba(20, 74, 92, 0.88)) !important;
+  border: 1px solid rgba(255, 209, 102, 0.42) !important;
+}
+.section.next.next-event-bottom .card h3 {
+  color: #8be9fd !important;
+}
+.page-footer .copyright-line {
+  font-size: 9px !important;
+  line-height: 1.4 !important;
+  color: rgba(236, 245, 255, 0.78) !important;
+}
+
 </style>
 </head>
 <body>
@@ -373,10 +406,7 @@ button,a { max-width:100%; white-space:normal; }
       <article class="card"><div class="emoji">🥳</div><h3>Make memories</h3><p>Spend a cheerful evening with colleagues, laughter and festive spirit.</p></article>
     </div>
   </section>
-<section class="section next">
-    <div class="label">Next Event</div>
-    <h2>End of Year 2026</h2><p style="margin:8px 0 0;color:#4e7890;font-size:1.08rem;font-weight:700;">&amp; Coming New Year 2027 ✨</p>
-  </section>
+
 <section class="location-panel">
     <h2>📍 Event Location</h2>
     <p><strong>JAEQR Site Office</strong><br>Port City Colombo, Sri Lanka</p>
@@ -416,7 +446,18 @@ button,a { max-width:100%; white-space:normal; }
   <div class="actions">
     <button class="exit" id="closePage" type="button">✕ Exit · Close This Page</button>
   </div>
-  <footer class="page-footer"><div class="footer-event">JAEQR – CECB Secret Santa · Christmas 2026</div><div class="copyright-line">Copyrights : Muditha Weerawardena&nbsp; · &nbsp;Dec- 2026</div></footer>
+  <section class="section next next-event-bottom" aria-labelledby="next-event-title">
+    <div class="label">🎉 NEXT EVENT</div>
+    <h2 id="next-event-title">End-of-Year 2026 Party</h2>
+    <p style="margin:8px 0 18px;color:#fff8e7;font-size:1.08rem;font-weight:700;">Let's celebrate the year with great music, good food and colleagues!</p>
+    <div class="cards">
+      <article class="card"><div class="emoji">📍</div><h3>Proposed Venue</h3><p><strong>Nom Nom Thai</strong></p></article>
+      <article class="card"><div class="emoji">📅</div><h3>Date</h3><p><strong>To Be Confirmed (TBC)</strong></p></article>
+      <article class="card"><div class="emoji">🎧</div><h3>Entertainment</h3><p><strong>DJ &amp; Party Music</strong></p></article>
+    </div>
+    <p style="margin:18px 0 0;color:#ffe699;font-weight:700;">More details will be announced soon. Stay tuned!</p>
+  </section>
+  <footer class="page-footer"><div class="footer-event">JAEQR – CECB Secret Santa · Christmas 2026</div><div class="copyright-line">Copy right : Muditha Weerawardena &nbsp;·&nbsp; Dec 2026</div></footer>
 </main>
 
 <script>
