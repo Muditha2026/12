@@ -1,159 +1,144 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <base target="_top">
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Photo Gallery</title>
+  <title>JAEQR Photo Gallery</title>
   <style>
-    :root { color-scheme: light; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; font-family: Arial, sans-serif; background: #f3f5f8;
-      color: #202124;
-    }
-    header {
-      padding: 28px 18px 22px; text-align: center; color: white;
-      background: linear-gradient(120deg, #173b62, #2875a8);
-    }
-    header h1 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 34px); }
-    header p { margin: 0; opacity: .9; }
-    main { max-width: 1400px; margin: auto; padding: 20px; }
-    #status { text-align: center; padding: 24px; color: #5f6368; }
-    #count { margin: 0 0 16px; color: #5f6368; font-size: 14px; }
-    .gallery {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      gap: 14px;
-    }
-    .photo {
-      background: white; border-radius: 10px; overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,.09); cursor: pointer;
-      border: 0; padding: 0; text-align: left; color: inherit;
-    }
-    .photo img {
-      width: 100%; height: 155px; object-fit: cover; display: block;
-      background: #e8eaed;
-    }
-    .caption { padding: 9px 11px 11px; font-size: 13px; }
-    .number { font-weight: 700; color: #1769aa; margin-right: 5px; }
-    .filename {
-      display: block; margin-top: 4px; color: #666; overflow-wrap: anywhere;
-      font-size: 12px;
-    }
-    .photo:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(0,0,0,.15); }
-    #viewer {
-      display: none; position: fixed; z-index: 10; inset: 0;
-      background: rgba(0,0,0,.92); align-items: center; justify-content: center;
-      padding: 55px 18px 25px;
-    }
-    #viewer.open { display: flex; }
-    #largePhoto { max-width: 100%; max-height: 100%; object-fit: contain; }
-    #close, .nav {
-      position: absolute; border: 0; color: white; background: rgba(255,255,255,.18);
-      cursor: pointer; border-radius: 50%; width: 44px; height: 44px;
-      font-size: 27px;
-    }
-    #close { top: 12px; right: 15px; }
-    .nav { top: 50%; transform: translateY(-50%); }
-    #prev { left: 12px; } #next { right: 12px; }
-    #viewerCaption {
-      position: absolute; bottom: 12px; left: 10px; right: 10px;
-      color: white; text-align: center; font-size: 13px;
-    }
-    @media (max-width: 520px) {
-      main { padding: 12px; }
-      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .photo img { height: 130px; }
-    }
+    *{box-sizing:border-box}
+    body{margin:0;background:#f3f5f8;color:#202124;font-family:Arial,sans-serif}
+    header{background:linear-gradient(120deg,#173b62,#2875a8);color:#fff;text-align:center;padding:30px 16px}
+    header h1{margin:0 0 8px;font-size:clamp(25px,4vw,36px)}
+    header p{margin:0;font-size:15px}
+    main{max-width:1400px;margin:auto;padding:20px}
+    #status{text-align:center;padding:28px;color:#555}
+    #count{font-size:14px;color:#666;margin:0 0 16px}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+    .photo{padding:0;border:0;border-radius:10px;overflow:hidden;background:#fff;text-align:left;cursor:pointer;box-shadow:0 2px 8px #00000016}
+    .photo:hover{transform:translateY(-2px);box-shadow:0 5px 14px #00000025}
+    .photo img{display:block;width:100%;height:155px;object-fit:cover;background:#e4e7eb}
+    .caption{padding:9px 11px 11px;font-size:13px}
+    .number{font-weight:bold;color:#1769aa}
+    .filename{display:block;margin-top:5px;color:#666;font-size:12px;overflow-wrap:anywhere}
+    #viewer{display:none;position:fixed;z-index:10;inset:0;background:#000e;align-items:center;justify-content:center;padding:55px 18px 45px}
+    #viewer.open{display:flex}
+    #largePhoto{max-width:100%;max-height:100%;object-fit:contain}
+    #close,.nav{position:absolute;border:0;border-radius:50%;width:44px;height:44px;background:#ffffff30;color:white;font-size:27px;cursor:pointer}
+    #close{right:15px;top:12px}.nav{top:50%;transform:translateY(-50%)}#prev{left:12px}#next{right:12px}
+    #viewerCaption{position:absolute;bottom:12px;left:10px;right:10px;color:white;text-align:center;font-size:13px}
+    @media(max-width:520px){main{padding:12px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo img{height:130px}}
   </style>
 </head>
 <body>
-  <header>
-    <h1>Photo Gallery</h1>
-    <p>Browse the photos below. Select any photo to view it larger.</p>
-  </header>
-  <main>
-    <div id="status">Loading photos…</div>
-    <p id="count"></p>
-    <div id="gallery" class="gallery"></div>
-  </main>
+<header>
+  <h1>JAEQR Photo Gallery</h1>
+  <p>Browse the photographs. Select any photo to view it in a larger size.</p>
+</header>
+<main>
+  <div id="status">Loading photos from Google Drive…</div>
+  <p id="count"></p>
+  <div id="gallery" class="gallery"></div>
+</main>
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button id="close" aria-label="Close">&times;</button>
+  <button id="prev" class="nav" aria-label="Previous photo">&#8249;</button>
+  <img id="largePhoto" alt="Selected photograph">
+  <button id="next" class="nav" aria-label="Next photo">&#8250;</button>
+  <div id="viewerCaption"></div>
+</div>
+<script>
+  // Your deployed Google Apps Script Web App URL
+  const API_URL = 'https://script.google.com/macros/s/AKfycbylah0-2jj24WBP-bB8b6SwTdCWBOxikvV8bdJAsLiNq0BU4TMv49ksPgdoNlF33Ccy0w/exec';
 
-  <div id="viewer" aria-modal="true" role="dialog">
-    <button id="close" aria-label="Close">&times;</button>
-    <button id="prev" class="nav" aria-label="Previous photo">&#8249;</button>
-    <img id="largePhoto" alt="Selected photo">
-    <button id="next" class="nav" aria-label="Next photo">&#8250;</button>
-    <div id="viewerCaption"></div>
-  </div>
+  let photos = [];
+  let current = 0;
+  const gallery = document.getElementById('gallery');
+  const viewer = document.getElementById('viewer');
+  const largePhoto = document.getElementById('largePhoto');
+  const viewerCaption = document.getElementById('viewerCaption');
 
-  <script>
-    let photos = [];
-    let current = 0;
-    const gallery = document.getElementById('gallery');
-    const viewer = document.getElementById('viewer');
-    const largePhoto = document.getElementById('largePhoto');
-    const viewerCaption = document.getElementById('viewerCaption');
+  function showPhoto(index) {
+    if (!photos.length) return;
+    current = (index + photos.length) % photos.length;
+    const p = photos[current];
+    largePhoto.src = p.large || p.thumbnail;
+    largePhoto.alt = p.name || ('Photo ' + (current + 1));
+    viewerCaption.textContent = 'Photo ' + (current + 1) + ' of ' + photos.length + ' — ' + (p.name || '');
+    viewer.classList.add('open');
+  }
+  function closeViewer() {
+    viewer.classList.remove('open');
+    largePhoto.src = '';
+  }
+  document.getElementById('close').addEventListener('click', closeViewer);
+  document.getElementById('prev').addEventListener('click', () => showPhoto(current - 1));
+  document.getElementById('next').addEventListener('click', () => showPhoto(current + 1));
+  viewer.addEventListener('click', e => { if (e.target === viewer) closeViewer(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeViewer();
+    if (viewer.classList.contains('open') && e.key === 'ArrowLeft') showPhoto(current - 1);
+    if (viewer.classList.contains('open') && e.key === 'ArrowRight') showPhoto(current + 1);
+  });
 
-    function showPhoto(index) {
-      if (!photos.length) return;
-      current = (index + photos.length) % photos.length;
-      const p = photos[current];
-      largePhoto.src = p.large;
-      largePhoto.alt = p.name;
-      viewerCaption.textContent = 'Photo ' + (current + 1) + ' of ' + photos.length + ' — ' + p.name;
-      viewer.classList.add('open');
-    }
-    function closeViewer() {
-      viewer.classList.remove('open');
-      largePhoto.src = '';
-    }
+  function renderPhotos(items) {
+    photos = Array.isArray(items) ? items : [];
+    document.getElementById('status').style.display = 'none';
+    document.getElementById('count').textContent = photos.length
+      ? photos.length + ' photos'
+      : 'No image files were found in the Google Drive folder.';
+    if (!photos.length) return;
 
-    document.getElementById('close').addEventListener('click', closeViewer);
-    document.getElementById('prev').addEventListener('click', () => showPhoto(current - 1));
-    document.getElementById('next').addEventListener('click', () => showPhoto(current + 1));
-    viewer.addEventListener('click', e => { if (e.target === viewer) closeViewer(); });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeViewer();
-      if (e.key === 'ArrowLeft' && viewer.classList.contains('open')) showPhoto(current - 1);
-      if (e.key === 'ArrowRight' && viewer.classList.contains('open')) showPhoto(current + 1);
+    photos.forEach((p, i) => {
+      const button = document.createElement('button');
+      button.className = 'photo';
+      button.type = 'button';
+      button.setAttribute('aria-label', 'View photo ' + (i + 1));
+
+      const img = document.createElement('img');
+      img.loading = 'lazy';
+      img.src = p.thumbnail;
+      img.alt = p.name || ('Photo ' + (i + 1));
+      img.onerror = () => { img.alt = 'Image unavailable — check Drive sharing'; };
+
+      const caption = document.createElement('div');
+      caption.className = 'caption';
+      const number = document.createElement('span');
+      number.className = 'number';
+      number.textContent = 'Photo ' + (i + 1);
+      const filename = document.createElement('span');
+      filename.className = 'filename';
+      filename.textContent = p.name || '';
+      caption.append(number, filename);
+      button.append(img, caption);
+      button.addEventListener('click', () => showPhoto(i));
+      gallery.appendChild(button);
     });
+  }
 
-    google.script.run
-      .withSuccessHandler(items => {
-        photos = items || [];
-        document.getElementById('status').style.display = 'none';
-        document.getElementById('count').textContent = photos.length
-          ? photos.length + ' photos'
-          : 'No image files were found in this folder.';
-        photos.forEach((p, i) => {
-          const button = document.createElement('button');
-          button.className = 'photo';
-          button.type = 'button';
-          button.setAttribute('aria-label', 'View photo ' + (i + 1));
-          const img = document.createElement('img');
-          img.loading = 'lazy';
-          img.src = p.thumbnail;
-          img.alt = p.name;
-          const caption = document.createElement('div');
-          caption.className = 'caption';
-          const number = document.createElement('span');
-          number.className = 'number';
-          number.textContent = 'Photo ' + (i + 1);
-          const filename = document.createElement('span');
-          filename.className = 'filename';
-          filename.textContent = p.name;
-          caption.append(number, filename);
-          button.append(img, caption);
-          button.addEventListener('click', () => showPhoto(i));
-          gallery.appendChild(button);
-        });
-      })
-      .withFailureHandler(error => {
-        document.getElementById('status').textContent =
-          'Unable to load photos. Check that the script owner has access to the Drive folder. Details: ' +
-          (error && error.message ? error.message : error);
-      })
-      .getPhotos();
-  </script>
+  function showLoadError(message) {
+    document.getElementById('status').textContent =
+      'Could not load the photo list. ' + message +
+      ' Check that the Apps Script deployment is set to “Execute as: Me” and “Who has access: Anyone”.';
+  }
+
+  // JSONP lets this independently hosted page call Apps Script across domains.
+  window.photoGalleryCallback = function(data) {
+    renderPhotos(data);
+  };
+
+  const script = document.createElement('script');
+  script.src = API_URL + '?callback=photoGalleryCallback&v=' + Date.now();
+  script.onerror = () => showLoadError('The Google Apps Script endpoint did not respond.');
+  const timeout = setTimeout(() => {
+    if (document.getElementById('status').style.display !== 'none') {
+      showLoadError('The request timed out.');
+    }
+  }, 20000);
+  window.photoGalleryCallback = function(data) {
+    clearTimeout(timeout);
+    renderPhotos(data);
+  };
+  document.body.appendChild(script);
+</script>
 </body>
 </html>
