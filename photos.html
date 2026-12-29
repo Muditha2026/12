@@ -10,7 +10,13 @@
     header{background:linear-gradient(120deg,#173b62,#2875a8);color:#fff;text-align:center;padding:30px 16px}
     header h1{margin:0 0 8px;font-size:clamp(25px,4vw,36px)}
     header p{margin:0;font-size:15px}
+    .top-actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .action-btn{border:1px solid #ffffff80;border-radius:24px;padding:10px 18px;background:#ffffff18;color:#fff;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
+    .action-btn:hover{background:#ffffff30}
     main{max-width:1400px;margin:auto;padding:20px}
+    footer{padding:18px 12px;text-align:center;color:#78818b;font-size:11px}
+    footer a{color:inherit}
+    @media(max-width:520px){.top-actions{gap:8px}.action-btn{padding:9px 14px}}
     #status{text-align:center;padding:28px;color:#555}
     #count{font-size:14px;color:#666;margin:0 0 16px}
     .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
@@ -33,6 +39,10 @@
 <header>
   <h1>JAEQR Photo Gallery</h1>
   <p>Browse the photographs. Select any photo to view it in a larger size.</p>
+  <div class="top-actions">
+    <a class="action-btn" href="https://jaeqr.muditha.nl" aria-label="Exit photo gallery and return to JAEQR home">↩ Exit Gallery</a>
+    <button class="action-btn" id="musicToggle" type="button">▶ Play Background Music</button>
+  </div>
 </header>
 <main>
   <div id="status">Loading photos from Google Drive…</div>
@@ -46,6 +56,10 @@
   <button id="next" class="nav" aria-label="Next photo">&#8250;</button>
   <div id="viewerCaption"></div>
 </div>
+<audio id="backgroundMusic" loop preload="none">
+  <source src="happy-santa.mp3" type="audio/mpeg">
+</audio>
+<footer>© Muditha Weerawardena · December 2026<br>Background music: “Happy Santa” by Grand_Project · <a href="https://pixabay.com/music/christmas-happy-santa-60sec-175537/" target="_blank" rel="noopener">Free track from Pixabay</a></footer>
 <script>
   // Your deployed Google Apps Script Web App URL
   const API_URL = 'https://script.google.com/macros/s/AKfycbylah0-2jj24WBP-bB8b6SwTdCWBOxikvV8bdJAsLiNq0BU4TMv49ksPgdoNlF33Ccy0w/exec';
@@ -56,6 +70,23 @@
   const viewer = document.getElementById('viewer');
   const largePhoto = document.getElementById('largePhoto');
   const viewerCaption = document.getElementById('viewerCaption');
+
+  // Browsers generally block automatic audio playback, so visitors can start it.
+  const backgroundMusic = document.getElementById('backgroundMusic');
+  const musicToggle = document.getElementById('musicToggle');
+  musicToggle.addEventListener('click', async () => {
+    if (backgroundMusic.paused) {
+      try {
+        await backgroundMusic.play();
+        musicToggle.textContent = 'Ⅱ Pause Background Music';
+      } catch (error) {
+        musicToggle.textContent = 'Music unavailable';
+      }
+    } else {
+      backgroundMusic.pause();
+      musicToggle.textContent = '▶ Play Background Music';
+    }
+  });
 
   function showPhoto(index) {
     if (!photos.length) return;
